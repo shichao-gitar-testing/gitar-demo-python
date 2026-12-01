@@ -20,7 +20,7 @@ def test_list_empty(client):
 def test_create_and_get(client):
     resp = client.post("/items", json={"title": "Buy milk", "tags": ["home"]})
     assert resp.status_code == 201
-    item = resp.get_json()
+    item = resp.get_json()["data"]
     assert item["title"] == "Buy milk"
     assert item["tags"] == ["home"]
 
@@ -35,7 +35,7 @@ def test_create_requires_title(client):
 
 
 def test_delete(client):
-    created = client.post("/items", json={"title": "x"}).get_json()
+    created = client.post("/items", json={"title": "x"}).get_json()["data"]
     resp = client.delete(f"/items/{created['id']}")
     assert resp.status_code == 204
     assert client.get(f"/items/{created['id']}").status_code == 404
